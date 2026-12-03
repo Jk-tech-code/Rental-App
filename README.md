@@ -37,26 +37,30 @@ npm run dev
 
 Open http://localhost:3000.
 
-For local Supabase (from Phase 1):
+For local Supabase (needs Docker):
 
 ```bash
 supabase start
 supabase db reset
 ```
 
+Docker is not available in every environment. `npm run test:db` starts a real local Postgres via `embedded-postgres`, applies every migration and the seed, and runs the SQL/RLS tests in `supabase/tests/`. `npm run db:types` regenerates `src/types/database.ts` from that same schema.
+
 ## Scripts
 
-| Command                | What it does                 |
-| ---------------------- | ---------------------------- |
-| `npm run dev`          | Start the development server |
-| `npm run build`        | Production build             |
-| `npm start`            | Serve the production build   |
-| `npm run typecheck`    | TypeScript strict check      |
-| `npm run lint`         | ESLint                       |
-| `npm test`             | Vitest unit tests (run once) |
-| `npm run test:watch`   | Vitest in watch mode         |
-| `npm run format`       | Prettier write               |
-| `npm run format:check` | Prettier check               |
+| Command                | What it does                             |
+| ---------------------- | ---------------------------------------- |
+| `npm run dev`          | Start the development server             |
+| `npm run build`        | Production build                         |
+| `npm start`            | Serve the production build               |
+| `npm run typecheck`    | TypeScript strict check                  |
+| `npm run lint`         | ESLint                                   |
+| `npm test`             | Vitest unit tests (run once)             |
+| `npm run test:db`      | Apply migrations/seed, run SQL/RLS tests |
+| `npm run db:types`     | Regenerate `src/types/database.ts`       |
+| `npm run test:watch`   | Vitest in watch mode                     |
+| `npm run format`       | Prettier write                           |
+| `npm run format:check` | Prettier check                           |
 
 ## Stack
 
