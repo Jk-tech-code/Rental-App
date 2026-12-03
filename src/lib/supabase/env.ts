@@ -15,3 +15,19 @@ export function getSupabaseEnv(): { url: string; key: string } {
 
   return { url, key };
 }
+
+/** Server-only: never import this from client code. */
+export function getSupabaseAdminEnv(): { url: string; secretKey: string; appUrl: string } {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const secretKey = process.env.SUPABASE_SECRET_KEY;
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+
+  if (!url || !secretKey) {
+    throw new Error(
+      "Missing Supabase admin configuration: set NEXT_PUBLIC_SUPABASE_URL and " +
+        "SUPABASE_SECRET_KEY in .env.local (server-side only)",
+    );
+  }
+
+  return { url, secretKey, appUrl };
+}

@@ -7,3 +7,4 @@ coverage
 package-lock.json
 src/types/database.ts
 supabase/.temp
+.playwright-mcp

@@ -8,7 +8,7 @@ The authoritative plan is [docs/PLAN.md](docs/PLAN.md). Project rules are in [AG
 
 - [x] Phase 0 — project setup
 - [ ] Phase 1 — database schema, RLS, views and functions
-- [ ] Phase 2 — auth and roles
+- [x] Phase 2 — auth and roles
 - [ ] Phase 3 — buildings, units, tenants, tenancies
 - [ ] Phase 4 — charges and payments
 - [ ] Phase 5 — dashboard and units list
