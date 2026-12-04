@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 import { initialActionState } from "@/features/auth/action-state";
-import { generateCharges } from "../actions";
+import { generateCharges } from "@/features/charges/actions";
 
 export function GenerateChargesForm() {
   const [state, action, pending] = useActionState(generateCharges, initialActionState);

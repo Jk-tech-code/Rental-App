@@ -56,6 +56,26 @@ describe("paymentStatus", () => {
   });
 });
 
+// Ported from calculatePartialPaymentStatus(charge, paid) in money.ts.
+// Equivalent inputs: balance = charge - paid.
+describe("paymentStatus (ported cases)", () => {
+  it("marks a fully paid charge as paid", () => {
+    expect(paymentStatus(10000 - 10000, 10000)).toBe("paid");
+  });
+
+  it("marks a part-paid charge as partial", () => {
+    expect(paymentStatus(10000 - 6000, 6000)).toBe("partial");
+  });
+
+  it("marks an unpaid charge as unpaid", () => {
+    expect(paymentStatus(10000 - 0, 0)).toBe("unpaid");
+  });
+
+  it("marks an overpaid charge as paid", () => {
+    expect(paymentStatus(10000 - 12000, 12000)).toBe("paid");
+  });
+});
+
 describe("daysLate", () => {
   it("returns zero when not past due", () => {
     expect(daysLate("2026-12-05", "2026-12-05")).toBe(0);

@@ -1,103 +1,96 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ActionState } from "@/features/auth/action-state";
 import type { SessionUser } from "@/lib/auth";
-import {
-  generateMonthlyCharges,
-  applyLateFees,
-  createCharge,
-  updateCharge,
-  deleteCharge,
-  recordPayment,
-  voidPayment,
-} from "@/features/charges/actions";
+import { applyLateFees, generateCharges } from "@/features/charges/actions";
 
-vi.mock("@/lib/auth", () => ({
-  requireSessionUser: vi.fn(),
-}));
+vi.mock("@/lib/auth", () => ({ requireSessionUser: vi.fn() }));
 
-const mockFrom = {
-  insert: vi.fn(() => ({
-    select: vi.fn().mockReturnThis(),
-    single: vi.fn().mockResolvedValue({ data: { id: "new-id" }, error: null }),
-    error: null,
-  })),
-  update: vi.fn(() => ({
-    eq: vi.fn().mockResolvedValue({ data: [{}], error: null }),
-  })),
-  "delete": vi.fn(() => ({
-    eq: vi.fn().mockResolvedValue({ data: null, error: null }),
-  })),
-  select: vi.fn(() => ({
-    eq: vi.fn().mockReturnThis(),
-    single: vi.fn().mockResolvedValue({ data: { landlord_id: "30000000-0000-4000-8000-000000000001" }, error: null }),
-    then: vi.fn((resolve) => resolve({ data: [{ landlord_id: "30000000-0000-4000-8000-000000000001" }], error: null })),
-  })),
-};
-
-const mockSupabaseClient = {
-  from: vi.fn(() => mockFrom),
-  rpc: vi.fn().mockResolvedValue({ data: 5, error: null }),
-};
+const mockRpc = vi.fn();
 
 vi.mock("@/lib/supabase/server", () => ({
-  createClient: vi.fn(() => mockSupabaseClient),
+  createClient: vi.fn(() => ({ rpc: mockRpc })),
 }));
 
-vi.mock("next/cache", () => ({
-  revalidatePath: vi.fn(),
-}));
+vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 
-vi.mock("@/lib/auth", () => ({
-  requireSessionUser: vi.fn(),
-}));
+const { requireSessionUser } = await import("@/lib/auth");
+
+function setUser(role: "landlord" | "caretaker" | "super_admin") {
+  (requireSessionUser as ReturnType<typeof vi.fn>).mockResolvedValue({
+    id: "user-1",
+    email: `${role}@example.com`,
+    role,
+    landlordIds: ["30000000-0000-4000-8000-000000000001"],
+  } as SessionUser);
+}
+
+function form(period: string) {
+  const formData = new FormData();
+  formData.append("period", period);
+  return formData;
+}
 
 describe("charges actions", () => {
-  it("generateMonthlyCharges requires landlord role", async () => {
-    const { requireSessionUser } = await import("@/lib/auth");
-    (requireSessionUser as ReturnType<typeof vi.fn>).mockResolvedValue({
-      id: "user-1",
-      email: "caretaker@example.com",
-      role: "caretaker",
-      landlordIds: ["30000000-0000-4000-8000-000000000001"],
-    } as SessionUser);
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockRpc.mockResolvedValue({ error: null });
+  });
 
-    const formData = new FormData();
-    formData.append("period", "2026-01-01");
-
-    const result = await generateMonthlyCharges({} as ActionState, formData);
+  it("generateCharges requires a landlord role", async () => {
+    setUser("caretaker");
+    const result = await generateCharges({} as ActionState, form("2026-01-01"));
     expect(result.error).toContain("landlord");
+    expect(mockRpc).not.toHaveBeenCalled();
   });
 
-  it("generateMonthlyCharges succeeds for landlord", async () => {
-    const { requireSessionUser } = await import("@/lib/auth");
-    (requireSessionUser as ReturnType<typeof vi.fn>).mockResolvedValue({
-      id: "user-1",
-      email: "landlord@example.com",
-      role: "landlord",
-      landlordIds: ["30000000-0000-4000-8000-000000000001"],
-    } as SessionUser);
+  it("generateCharges rejects a mid-month period", async () => {
+    setUser("landlord");
+    const result = await generateCharges({} as ActionState, form("2026-01-05"));
+    expect(result.fieldErrors?.period).toBeDefined();
+    expect(mockRpc).not.toHaveBeenCalled();
+  });
 
-    const formData = new FormData();
-    formData.append("period", "2026-01-01");
-
-    const result = await generateMonthlyCharges({} as ActionState, formData);
+  it("generateCharges succeeds for a landlord, scoped to their landlord", async () => {
+    setUser("landlord");
+    const result = await generateCharges({} as ActionState, form("2026-01-01"));
     expect(result.success).toBe(true);
+    expect(mockRpc).toHaveBeenCalledWith("generate_monthly_charges", {
+      p_period: "2026-01-01",
+      p_landlord_id: "30000000-0000-4000-8000-000000000001",
+    });
   });
 
-  it("applyLateFees requires landlord role", async () => {
-    const { requireSessionUser } = await import("@/lib/auth");
-    (requireSessionUser as ReturnType<typeof vi.fn>).mockResolvedValue({
-      id: "user-1",
-      email: "caretaker@example.com",
-      role: "caretaker",
-      landlordIds: ["30000000-0000-4000-8000-000000000001"],
-    } as SessionUser);
+  it("generateCharges lets a super admin target another landlord", async () => {
+    setUser("super_admin");
+    const formData = form("2026-01-01");
+    formData.append("landlordId", "80000000-0000-4000-8000-000000000001");
+    const result = await generateCharges({} as ActionState, formData);
+    expect(result.success).toBe(true);
+    expect(mockRpc).toHaveBeenCalledWith("generate_monthly_charges", {
+      p_period: "2026-01-01",
+      p_landlord_id: "80000000-0000-4000-8000-000000000001",
+    });
+  });
 
+  it("applyLateFees requires a landlord role", async () => {
+    setUser("caretaker");
     const formData = new FormData();
     formData.append("asOf", "2026-01-10");
-
     const result = await applyLateFees({} as ActionState, formData);
     expect(result.error).toContain("landlord");
+    expect(mockRpc).not.toHaveBeenCalled();
+  });
+
+  it("applyLateFees succeeds for a landlord", async () => {
+    setUser("landlord");
+    const formData = new FormData();
+    formData.append("asOf", "2026-01-10");
+    const result = await applyLateFees({} as ActionState, formData);
+    expect(result.success).toBe(true);
+    expect(mockRpc).toHaveBeenCalledWith("apply_late_fees", {
+      p_as_of: "2026-01-10",
+      p_landlord_id: "30000000-0000-4000-8000-000000000001",
+    });
   });
 });

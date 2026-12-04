@@ -7,14 +7,14 @@ import type { ActionState } from "@/features/auth/action-state";
 import { requireSessionUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
-import { generateChargesSchema, recordPaymentSchema, voidPaymentSchema } from "./schemas";
+import { recordPaymentSchema, voidPaymentSchema } from "./schemas";
 
 function fieldErrors(error: z.ZodError): ActionState["fieldErrors"] {
   return z.flattenError(error).fieldErrors as Record<string, string[] | undefined>;
 }
 
-function duplicateReference(error: { message?: string } | null): boolean {
-  return !!error?.message?.includes("idx_payments_reference");
+function duplicateReference(error: { code?: string; message?: string } | null): boolean {
+  return error?.code === "23505" || !!error?.message?.includes("idx_payments_reference");
 }
 
 export async function recordPayment(_state: ActionState, formData: FormData): Promise<ActionState> {
@@ -77,31 +77,6 @@ export async function voidPayment(paymentId: string, reason: string): Promise<Ac
   if (error) return { error: error.message || "Could not void payment" };
 
   revalidatePath("/payments/new");
-  revalidatePath("/dashboard");
-  revalidatePath("/units");
-  return { success: true };
-}
-
-export async function generateCharges(
-  _state: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
-  const parsed = generateChargesSchema.safeParse({ period: formData.get("period") });
-  if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error) };
-
-  const user = await requireSessionUser();
-  if (user.role !== "landlord" && user.role !== "super_admin") {
-    return { error: "Only a landlord or super admin can generate charges" };
-  }
-
-  const supabase = await createClient();
-  const landlordId = user.landlordIds[0] ?? null;
-  const { error } = await supabase.rpc("generate_monthly_charges", {
-    p_period: parsed.data.period,
-    p_landlord_id: landlordId,
-  });
-  if (error) return { error: error.message || "Could not generate charges" };
-
   revalidatePath("/dashboard");
   revalidatePath("/units");
   return { success: true };

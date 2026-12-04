@@ -13,12 +13,5 @@ export const voidPaymentSchema = z.object({
   reason: z.string().trim().min(1, "A void reason is required"),
 });
 
-export const generateChargesSchema = z.object({
-  period: z.iso.date().refine((date) => /^\d{4}-\d{2}-01$/.test(date), {
-    message: "Period must be the first day of the month",
-  }),
-});
-
 export type RecordPaymentInput = z.infer<typeof recordPaymentSchema>;
 export type VoidPaymentInput = z.infer<typeof voidPaymentSchema>;
-export type GenerateChargesInput = z.infer<typeof generateChargesSchema>;

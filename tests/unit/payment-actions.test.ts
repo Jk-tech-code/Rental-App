@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ActionState } from "@/features/auth/action-state";
-import { generateCharges, recordPayment, voidPayment } from "@/features/payments/actions";
+import { recordPayment, voidPayment } from "@/features/payments/actions";
 
 vi.mock("@/lib/auth", () => ({ requireSessionUser: vi.fn() }));
 
@@ -96,27 +96,6 @@ describe("payment actions", () => {
     expect(mockRpc).toHaveBeenCalledWith("void_payment", {
       p_payment_id: "30000000-0000-4000-8000-000000000072",
       p_reason: "duplicate",
-    });
-  });
-
-  it("denies charge generation to a caretaker", async () => {
-    setUser("caretaker");
-    const formData = new FormData();
-    formData.set("period", "2026-12-01");
-    const result = await generateCharges({} as ActionState, formData);
-    expect(result.error).toContain("landlord");
-    expect(mockRpc).not.toHaveBeenCalled();
-  });
-
-  it("generates charges scoped to the landlord", async () => {
-    setUser("landlord");
-    const formData = new FormData();
-    formData.set("period", "2026-12-01");
-    const result = await generateCharges({} as ActionState, formData);
-    expect(result.success).toBe(true);
-    expect(mockRpc).toHaveBeenCalledWith("generate_monthly_charges", {
-      p_period: "2026-12-01",
-      p_landlord_id: "30000000-0000-4000-8000-000000000001",
     });
   });
 });

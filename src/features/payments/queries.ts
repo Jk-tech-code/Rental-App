@@ -1,7 +1,8 @@
 import { requireSessionUser } from "@/lib/auth";
+import type { PaymentStatus } from "@/lib/money";
 import { createClient } from "@/lib/supabase/server";
 
-import { daysLate, paymentStatus, type PaymentStatus } from "./balance";
+import { daysLate, paymentStatus } from "./balance";
 
 export interface ArrearsItem {
   tenancy_id: string;

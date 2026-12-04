@@ -1,5 +1,7 @@
 /** Pure, integer-KES balance rules. No floats, no database access. */
 
+import type { PaymentStatus } from "@/lib/money";
+
 export interface ChargeLike {
   amount: number;
 }
@@ -23,8 +25,6 @@ export function computeBalance(
 ): number {
   return totalCharges(charges) - totalPaid(payments);
 }
-
-export type PaymentStatus = "paid" | "partial" | "unpaid";
 
 export function paymentStatus(balance: number, _paid: number): PaymentStatus {
   if (balance <= 0) return "paid";

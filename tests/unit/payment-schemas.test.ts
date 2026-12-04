@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  generateChargesSchema,
-  recordPaymentSchema,
-  voidPaymentSchema,
-} from "@/features/payments/schemas";
+import { recordPaymentSchema, voidPaymentSchema } from "@/features/payments/schemas";
 
 describe("recordPaymentSchema", () => {
   it("accepts a valid M-Pesa payment", () => {
@@ -54,15 +50,5 @@ describe("voidPaymentSchema", () => {
     const payment_id = "30000000-0000-4000-8000-000000000071";
     expect(voidPaymentSchema.safeParse({ payment_id, reason: "" }).success).toBe(false);
     expect(voidPaymentSchema.safeParse({ payment_id, reason: "duplicate" }).success).toBe(true);
-  });
-});
-
-describe("generateChargesSchema", () => {
-  it("accepts the first day of a month", () => {
-    expect(generateChargesSchema.safeParse({ period: "2026-12-01" }).success).toBe(true);
-  });
-
-  it("rejects a mid-month date", () => {
-    expect(generateChargesSchema.safeParse({ period: "2026-12-05" }).success).toBe(false);
   });
 });
