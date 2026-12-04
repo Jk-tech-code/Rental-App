@@ -41,7 +41,7 @@ export async function createLandlord(
   _state: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  await requireSuperAdmin();
+  const admin = await requireSuperAdmin();
 
   const parsed = createLandlordSchema.safeParse({
     name: formData.get("name"),
@@ -51,12 +51,23 @@ export async function createLandlord(
   if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error) };
 
   const supabase = await createClient();
-  const { error } = await supabase.from("landlords").insert({
-    name: parsed.data.name,
-    phone: parsed.data.phone ?? null,
-    email: parsed.data.email ?? null,
-  });
+  const { data: landlord, error } = await supabase
+    .from("landlords")
+    .insert({
+      name: parsed.data.name,
+      phone: parsed.data.phone ?? null,
+      email: parsed.data.email ?? null,
+    })
+    .select("id")
+    .single();
   if (error) return { error: "Could not create landlord" };
+
+  // The creator works with this landlord in the app; RLS still governs access.
+  await supabase.from("landlord_members").insert({
+    landlord_id: landlord.id,
+    user_id: admin.id,
+    role: "landlord",
+  });
 
   revalidatePath("/admin");
   return { success: true };
