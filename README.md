@@ -11,7 +11,7 @@ The authoritative plan is [docs/PLAN.md](docs/PLAN.md). Project rules are in [AG
 - [x] Phase 2 — auth and roles
 - [ ] Phase 3 — buildings, units, tenants, tenancies
 - [ ] Phase 4 — charges and payments
-- [ ] Phase 5 — dashboard and units list
+- [x] Phase 5 — dashboard and units list
 - [ ] Phase 6 — fees, water and Sentry
 - [ ] Phase 7 — statements and documents
 - [ ] Phase 8 — M-Pesa statement import

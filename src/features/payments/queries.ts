@@ -4,6 +4,28 @@ import { createClient } from "@/lib/supabase/server";
 
 import { daysLate, paymentStatus } from "./balance";
 
+type TenancyRow = {
+  id: string;
+  rent_amount: number;
+  due_day: number;
+  start_date: string;
+  unit?: { label: string } | null;
+  tenant?: { full_name: string } | null;
+};
+
+type PaymentRow = {
+  id: string;
+  amount: number;
+  method: string;
+  reference: string | null;
+  paid_on: string;
+  voided_at: string | null;
+  tenancy?: {
+    tenant?: { full_name: string } | null;
+    unit?: { label: string } | null;
+  } | null;
+};
+
 export interface ArrearsItem {
   tenancy_id: string;
   tenant_name: string;
@@ -51,8 +73,8 @@ export async function getArrears(period: string, asOf: string): Promise<ArrearsI
     ]),
   );
 
-  return (tenancies ?? [])
-    .map((row: any) => {
+  return ((tenancies ?? []) as TenancyRow[])
+    .map((row) => {
       const entry = balanceById.get(row.id) ?? { balance: 0, paid: 0 };
       const dueDate = `${period.slice(0, 7)}-${String(row.due_day).padStart(2, "0")}`;
       return {
@@ -100,7 +122,7 @@ export async function getRecentPayments(limit = 20): Promise<RecentPayment[]> {
 
   if (error) throw new Error(error.message);
 
-  return (data ?? []).map((row: any) => ({
+  return ((data ?? []) as PaymentRow[]).map((row) => ({
     id: row.id,
     amount: row.amount,
     method: row.method,
@@ -132,7 +154,7 @@ export async function getTenancyOptions(): Promise<TenancyOption[]> {
 
   if (error) throw new Error(error.message);
 
-  return (data ?? []).map((row: any) => ({
+  return ((data ?? []) as TenancyRow[]).map((row) => ({
     id: row.id,
     label: row.unit?.label ?? "",
     tenant_name: row.tenant?.full_name ?? "Unknown",
