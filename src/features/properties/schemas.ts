@@ -5,7 +5,6 @@ const optionalText = z
   .optional()
   .transform((value) => (value ? value : undefined));
 
-const positiveInt = z.number().int().positive("Must be a positive integer");
 const nonNegativeInt = z.number().int().min(0, "Must be a non-negative integer");
 
 export const createBuildingSchema = z.object({

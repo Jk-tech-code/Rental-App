@@ -1,21 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import type { ActionState } from "@/features/auth/action-state";
-import {
-  createBuilding,
-  updateBuilding,
-  deleteBuilding,
-  createUnit,
-  updateUnit,
-  deleteUnit,
-  createTenant,
-  updateTenant,
-  deleteTenant,
-  createTenancy,
-  updateTenancy,
-  deleteTenancy,
-  endTenancy,
-} from "@/features/properties/actions";
+import { createBuilding, deleteBuilding } from "@/features/properties/actions";
 
 const mockInsert = {
   select: vi.fn().mockReturnThis(),

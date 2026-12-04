@@ -2,13 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   createBuildingSchema,
-  updateBuildingSchema,
   createUnitSchema,
-  updateUnitSchema,
   createTenantSchema,
-  updateTenantSchema,
   createTenancySchema,
-  updateTenancySchema,
 } from "@/features/properties/schemas";
 
 describe("createBuildingSchema", () => {

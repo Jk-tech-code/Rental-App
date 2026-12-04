@@ -75,17 +75,17 @@ export async function applyLateFees(_state: ActionState, formData: FormData): Pr
   return { success: true };
 }
 
-export async function createCharge(_state: ActionState, formData: FormData) {
+export async function createCharge(_state: ActionState, _formData: FormData) {
   // TODO: implement manual charge creation
   return { error: "Not implemented" };
 }
 
-export async function updateCharge(_state: ActionState, formData: FormData) {
+export async function updateCharge(_state: ActionState, _formData: FormData) {
   // TODO: implement charge update
   return { error: "Not implemented" };
 }
 
-export async function deleteCharge(id: string) {
+export async function deleteCharge(_id: string) {
   // TODO: implement charge deletion
   return { error: "Not implemented" };
 }
