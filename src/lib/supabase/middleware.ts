@@ -15,6 +15,11 @@ export async function updateSession(request: NextRequest) {
 
   const { url, key } = getSupabaseEnv();
   const supabase = createServerClient<Database>(url, key, {
+    cookieOptions: {
+      secure: process.env.NEXT_PUBLIC_APP_URL?.startsWith("https://") ?? false,
+      sameSite: "lax",
+      path: "/",
+    },
     cookies: {
       getAll() {
         return request.cookies.getAll();

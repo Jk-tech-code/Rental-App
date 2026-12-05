@@ -41,6 +41,8 @@ supabase/.branches
 # execution scratch
 .superpowers/
 .playwright-mcp/
+test-results/
+playwright-report/
 
 # vercel
 .vercel

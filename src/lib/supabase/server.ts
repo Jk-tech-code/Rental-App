@@ -10,6 +10,12 @@ export async function createClient() {
   const cookieStore = await cookies();
 
   return createServerClient<Database>(url, key, {
+    cookieOptions: {
+      // Secure cookies require HTTPS; local e2e runs over plain HTTP.
+      secure: process.env.NEXT_PUBLIC_APP_URL?.startsWith("https://") ?? false,
+      sameSite: "lax",
+      path: "/",
+    },
     cookies: {
       getAll() {
         return cookieStore.getAll();
