@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 
+import Link from "next/link";
+
 import { AppNav } from "@/components/app-nav";
 import { Button } from "@/components/ui/button";
 import { logout } from "@/features/auth/actions";
@@ -13,6 +15,9 @@ async function AppShell({ children }: { children: React.ReactNode }) {
       <header className="flex items-center justify-between gap-3 border-b bg-white px-4 py-3">
         <span className="font-semibold">RentLedger</span>
         <div className="flex items-center gap-3">
+          <Link href="/settings/sms" className="text-xs underline">
+            SMS
+          </Link>
           <span className="max-w-40 truncate text-xs text-zinc-600">{user.email}</span>
           <form action={logout}>
             <Button type="submit" variant="ghost" size="sm">

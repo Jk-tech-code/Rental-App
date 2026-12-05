@@ -209,6 +209,58 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"sms_log": {
+                  Row: {
+                    "id": string,"landlord_id": string,"message": string,"provider_id": string | null,"recipient": string,"reminder_kind": string | null,"sent_at": string,"status": string,"tenancy_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"landlord_id": string,"message": string,"provider_id"?: string | null,"recipient": string,"reminder_kind"?: string | null,"sent_at"?: string,"status": string,"tenancy_id"?: string | null
+                  }
+                  Update: {
+                    "id"?: string,"landlord_id"?: string,"message"?: string,"provider_id"?: string | null,"recipient"?: string,"reminder_kind"?: string | null,"sent_at"?: string,"status"?: string,"tenancy_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sms_log_landlord_id_fkey"
+      columns: ["landlord_id"]
+isOneToOne: false
+      referencedRelation: "landlords"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sms_log_tenancy_id_fkey"
+      columns: ["tenancy_id"]
+isOneToOne: false
+      referencedRelation: "tenancies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sms_log_tenancy_id_fkey"
+      columns: ["tenancy_id"]
+isOneToOne: false
+      referencedRelation: "tenancy_balances"
+      referencedColumns: ["tenancy_id"]
+    }
+                  ]
+                },"sms_settings": {
+                  Row: {
+                    "created_at": string,"credit_balance": number,"days_after": number,"days_before": number,"enabled": boolean,"landlord_id": string,"template_after": string,"template_before": string,"template_due": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"credit_balance"?: number,"days_after"?: number,"days_before"?: number,"enabled"?: boolean,"landlord_id": string,"template_after"?: string,"template_before"?: string,"template_due"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"credit_balance"?: number,"days_after"?: number,"days_before"?: number,"enabled"?: boolean,"landlord_id"?: string,"template_after"?: string,"template_before"?: string,"template_due"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sms_settings_landlord_id_fkey"
+      columns: ["landlord_id"]
+isOneToOne: true
+      referencedRelation: "landlords"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"statement_import_rows": {
                   Row: {
                     "amount": number | null,"created_at": string,"id": string,"import_id": string,"landlord_id": string,"matched_tenancy_id": string | null,"paid_on": string | null,"raw": NonNullable<Json>,"reference": string | null,"status": string,"updated_at": string
@@ -297,6 +349,38 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "units"
       referencedColumns: ["id"]
+    }
+                  ]
+                },"tenant_sms_prefs": {
+                  Row: {
+                    "created_at": string,"id": string,"landlord_id": string,"opted_out_at": string | null,"sms_enabled": boolean,"tenancy_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"landlord_id": string,"opted_out_at"?: string | null,"sms_enabled"?: boolean,"tenancy_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"landlord_id"?: string,"opted_out_at"?: string | null,"sms_enabled"?: boolean,"tenancy_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "tenant_sms_prefs_landlord_id_fkey"
+      columns: ["landlord_id"]
+isOneToOne: false
+      referencedRelation: "landlords"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "tenant_sms_prefs_tenancy_id_fkey"
+      columns: ["tenancy_id"]
+isOneToOne: true
+      referencedRelation: "tenancies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "tenant_sms_prefs_tenancy_id_fkey"
+      columns: ["tenancy_id"]
+isOneToOne: true
+      referencedRelation: "tenancy_balances"
+      referencedColumns: ["tenancy_id"]
     }
                   ]
                 },"tenants": {
@@ -413,6 +497,12 @@ isOneToOne: false
                            },
 "generate_monthly_charges":
 { Args: { "p_landlord_id"?: string,"p_period": string }; Returns: number
+                           },
+"refund_sms_credits":
+{ Args: { "p_count": number,"p_landlord_id": string }; Returns: undefined
+                           },
+"spend_sms_credits":
+{ Args: { "p_count": number,"p_landlord_id": string }; Returns: boolean
                            },
 "void_payment":
 { Args: { "p_payment_id": string,"p_reason": string }; Returns: {
