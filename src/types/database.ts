@@ -408,23 +408,11 @@ isOneToOne: false
             "apply_late_fees":
 { Args: { "p_as_of": string,"p_landlord_id"?: string }; Returns: number
                            },
-"can_access_building":
-{ Args: { "p_building_id": string,"p_landlord_id": string }; Returns: boolean
-                           },
-"can_access_tenancy":
-{ Args: { "p_landlord_id": string,"p_tenancy_id": string }; Returns: boolean
+"bulk_import_tenancies":
+{ Args: { "p_landlord_id": string,"p_rows": Json }; Returns: Json
                            },
 "generate_monthly_charges":
 { Args: { "p_landlord_id"?: string,"p_period": string }; Returns: number
-                           },
-"is_member":
-{ Args: { "p_landlord_id": string }; Returns: boolean
-                           },
-"is_super_admin":
-{ Args: Record<PropertyKey, never>; Returns: boolean
-                           },
-"member_role":
-{ Args: { "p_landlord_id": string }; Returns: string
                            },
 "void_payment":
 { Args: { "p_payment_id": string,"p_reason": string }; Returns: {

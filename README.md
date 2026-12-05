@@ -16,7 +16,7 @@ The authoritative plan is [docs/PLAN.md](docs/PLAN.md). Project rules are in [AG
 - [ ] Phase 7 — statements and documents
 - [ ] Phase 8 — M-Pesa statement import
 - [ ] Phase 9 — hardening
-- [ ] Phase 10 — bulk import
+- [x] Phase 10 — bulk import
 - [ ] Phase 11 — SMS reminders
 
 The app name is a working name. Decision 1 in the plan is still open: choose a name not tied to one town and check the `.co.ke` domain before committing.

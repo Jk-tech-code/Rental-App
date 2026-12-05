@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { UnitsList } from "@/features/dashboard/components/units-list";
@@ -15,7 +16,12 @@ async function UnitsContent() {
 
   return (
     <main className="mx-auto max-w-2xl space-y-4">
-      <h1 className="text-2xl font-semibold">Units</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-semibold">Units</h1>
+        <Link href="/bulk" className="text-sm underline">
+          Bulk import
+        </Link>
+      </div>
       <UnitsList units={units} />
     </main>
   );
