@@ -11,6 +11,10 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    env:
+      # Set this as a GitHub repository secret. Source maps are uploaded only
+      # when the token is present; local builds stay silent.
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,3 +26,4 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run test:db
+      - run: npm run build

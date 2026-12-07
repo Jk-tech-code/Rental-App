@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 
 import { GenerateChargesForm } from "@/features/payments/components/generate-charges-form";
 import { PaymentForm } from "@/features/payments/components/payment-form";
@@ -8,6 +9,8 @@ export const metadata: Metadata = { title: "Record payment | RentLedger" };
 export const instant = false;
 
 export default async function RecordPaymentPage() {
+  // This page has no private cache; keep the auth-backed query out of the prerender.
+  await connection();
   const tenancies = await getTenancyOptions();
 
   return (

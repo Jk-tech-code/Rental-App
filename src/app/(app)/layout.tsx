@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 
 import Link from "next/link";
@@ -8,6 +9,9 @@ import { logout } from "@/features/auth/actions";
 import { requireSessionUser } from "@/lib/auth";
 
 async function AppShell({ children }: { children: React.ReactNode }) {
+  // Outside a private cache, so stop prerendering before reading the session:
+  // an aborted Supabase fetch during prerender clears the session cookie.
+  await connection();
   const user = await requireSessionUser();
 
   return (

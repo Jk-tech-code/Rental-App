@@ -55,12 +55,15 @@ test("login, record payment and view arrears", async ({ page }) => {
   await page.selectOption('select[name="tenancy_id"]', { index: 1 });
   await page.fill('input[name="amount"]', "5000");
   await page.selectOption('select[name="method"]', "mpesa");
-  await page.fill('input[name="reference"]', "E2E001");
+  const reference = `E2E${Date.now()}`;
+  await page.fill('input[name="reference"]', reference);
   await page.fill('input[name="paid_on"]', new Date().toISOString().slice(0, 10));
-  await page.click('button[type="submit"]');
+  // Target by name: the header's "Sign out" button is also type=submit.
+  await page.getByRole("button", { name: "Record payment" }).click();
+  await expect(page.getByText("Payment recorded.")).toBeVisible({ timeout: 15000 });
 
   // Verify the payment appears and arrears are shown.
   await page.goto(`${BASE}/payments`);
-  await expect(page.getByText("E2E001")).toBeVisible({ timeout: 10000 });
+  await expect(page.getByText(reference)).toBeVisible({ timeout: 10000 });
   await expect(page.getByRole("heading", { name: "Owing most" })).toBeVisible();
 });

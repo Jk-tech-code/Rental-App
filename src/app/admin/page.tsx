@@ -1,7 +1,10 @@
+import { connection } from "next/server";
+
 import { AdminForms } from "@/features/auth/components/admin-forms";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function AdminPage() {
+  await connection();
   const supabase = await createClient();
   const { data: landlords } = await supabase.from("landlords").select("id, name").order("name");
 

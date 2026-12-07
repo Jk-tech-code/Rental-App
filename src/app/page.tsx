@@ -1,9 +1,11 @@
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 
 import { getSessionUser } from "@/lib/auth";
 
 async function HomeRedirect() {
+  await connection();
   const user = await getSessionUser();
   redirect(user ? "/dashboard" : "/login");
   return null;
