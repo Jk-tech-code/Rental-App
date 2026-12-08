@@ -14,6 +14,7 @@ export type ActionState = {
   };
   secret?: string;
   backupCodes?: string[];
+  stkRequestId?: string;
 };
 
 export const initialActionState: ActionState = {};
