@@ -12,6 +12,8 @@ export type ActionState = {
     filingDeadline: string;
     disclaimer: string;
   };
+  secret?: string;
+  backupCodes?: string[];
 };
 
 export const initialActionState: ActionState = {};

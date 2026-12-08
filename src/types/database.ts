@@ -163,6 +163,60 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"mfa_settings": {
+                  Row: {
+                    "backup_codes": (string)[],"created_at": string,"id": string,"last_used_at": string | null,"mfa_enabled": boolean,"totp_secret": string | null,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "backup_codes"?: (string)[],"created_at"?: string,"id"?: string,"last_used_at"?: string | null,"mfa_enabled"?: boolean,"totp_secret"?: string | null,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "backup_codes"?: (string)[],"created_at"?: string,"id"?: string,"last_used_at"?: string | null,"mfa_enabled"?: boolean,"totp_secret"?: string | null,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"notification_providers": {
+                  Row: {
+                    "config": NonNullable<Json>,"created_at": string,"id": string,"is_active": boolean,"landlord_id": string,"provider": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "config"?: NonNullable<Json>,"created_at"?: string,"id"?: string,"is_active"?: boolean,"landlord_id": string,"provider": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "config"?: NonNullable<Json>,"created_at"?: string,"id"?: string,"is_active"?: boolean,"landlord_id"?: string,"provider"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "notification_providers_landlord_id_fkey"
+      columns: ["landlord_id"]
+isOneToOne: false
+      referencedRelation: "landlords"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"payment_configs": {
+                  Row: {
+                    "callback_url": string | null,"consumer_key": string | null,"consumer_secret": string | null,"created_at": string,"id": string,"is_active": boolean,"landlord_id": string,"passkey": string | null,"provider": string,"shortcode": string | null,"shortcode_type": string | null,"updated_at": string,"verified_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "callback_url"?: string | null,"consumer_key"?: string | null,"consumer_secret"?: string | null,"created_at"?: string,"id"?: string,"is_active"?: boolean,"landlord_id": string,"passkey"?: string | null,"provider"?: string,"shortcode"?: string | null,"shortcode_type"?: string | null,"updated_at"?: string,"verified_at"?: string | null
+                  }
+                  Update: {
+                    "callback_url"?: string | null,"consumer_key"?: string | null,"consumer_secret"?: string | null,"created_at"?: string,"id"?: string,"is_active"?: boolean,"landlord_id"?: string,"passkey"?: string | null,"provider"?: string,"shortcode"?: string | null,"shortcode_type"?: string | null,"updated_at"?: string,"verified_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "payment_configs_landlord_id_fkey"
+      columns: ["landlord_id"]
+isOneToOne: true
+      referencedRelation: "landlords"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"payments": {
                   Row: {
                     "amount": number,"created_at": string,"id": string,"landlord_id": string,"method": string,"paid_on": string,"recorded_by": string,"reference": string | null,"tenancy_id": string,"updated_at": string,"void_reason": string | null,"voided_at": string | null,"voided_by": string | null
