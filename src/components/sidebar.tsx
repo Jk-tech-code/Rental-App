@@ -10,6 +10,7 @@ import {
   LogOut,
   Settings,
   Shield,
+  TrendingUp,
   Users,
   Wallet,
 } from "lucide-react";
@@ -63,6 +64,24 @@ const NAV_ITEMS: NavItem[] = [
     label: "Reports",
     icon: FileText,
     roles: ["super_admin", "landlord", "caretaker"],
+  },
+  {
+    href: "/expenses",
+    label: "Expenses",
+    icon: Wallet,
+    roles: ["super_admin", "landlord", "caretaker"],
+  },
+  {
+    href: "/maintenance",
+    label: "Maintenance",
+    icon: Settings,
+    roles: ["super_admin", "landlord", "caretaker"],
+  },
+  {
+    href: "/rent-increases",
+    label: "Rent Increases",
+    icon: TrendingUp,
+    roles: ["super_admin", "landlord"],
   },
   {
     href: "/bulk",

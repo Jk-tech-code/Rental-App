@@ -97,6 +97,38 @@ isOneToOne: false
       referencedColumns: ["tenancy_id"]
     }
                   ]
+                },"checklists": {
+                  Row: {
+                    "completed_at": string | null,"completed_by": string | null,"created_at": string,"id": string,"items": NonNullable<Json>,"landlord_id": string,"notes": string | null,"tenancy_id": string,"type": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "completed_at"?: string | null,"completed_by"?: string | null,"created_at"?: string,"id"?: string,"items"?: NonNullable<Json>,"landlord_id": string,"notes"?: string | null,"tenancy_id": string,"type": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "completed_at"?: string | null,"completed_by"?: string | null,"created_at"?: string,"id"?: string,"items"?: NonNullable<Json>,"landlord_id"?: string,"notes"?: string | null,"tenancy_id"?: string,"type"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "checklists_landlord_id_fkey"
+      columns: ["landlord_id"]
+isOneToOne: false
+      referencedRelation: "landlords"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checklists_tenancy_id_fkey"
+      columns: ["tenancy_id"]
+isOneToOne: false
+      referencedRelation: "tenancies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checklists_tenancy_id_fkey"
+      columns: ["tenancy_id"]
+isOneToOne: false
+      referencedRelation: "tenancy_balances"
+      referencedColumns: ["tenancy_id"]
+    }
+                  ]
                 },"documents": {
                   Row: {
                     "created_at": string,"id": string,"landlord_id": string,"storage_path": string,"tenancy_id": string,"type": string,"updated_at": string,"uploaded_by": string
@@ -127,6 +159,32 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "tenancy_balances"
       referencedColumns: ["tenancy_id"]
+    }
+                  ]
+                },"expenses": {
+                  Row: {
+                    "amount": number,"building_id": string | null,"category": string,"created_at": string,"description": string,"id": string,"incurred_on": string,"landlord_id": string,"receipt_path": string | null,"recorded_by": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"building_id"?: string | null,"category": string,"created_at"?: string,"description": string,"id"?: string,"incurred_on": string,"landlord_id": string,"receipt_path"?: string | null,"recorded_by": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "amount"?: number,"building_id"?: string | null,"category"?: string,"created_at"?: string,"description"?: string,"id"?: string,"incurred_on"?: string,"landlord_id"?: string,"receipt_path"?: string | null,"recorded_by"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "expenses_building_id_fkey"
+      columns: ["building_id"]
+isOneToOne: false
+      referencedRelation: "buildings"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expenses_landlord_id_fkey"
+      columns: ["landlord_id"]
+isOneToOne: false
+      referencedRelation: "landlords"
+      referencedColumns: ["id"]
     }
                   ]
                 },"landlord_members": {
@@ -162,6 +220,44 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"maintenance_requests": {
+                  Row: {
+                    "actual_cost": number | null,"assigned_to": string | null,"completed_at": string | null,"created_at": string,"description": string | null,"estimated_cost": number | null,"id": string,"landlord_id": string,"notes": string | null,"priority": string,"reported_by": string | null,"status": string,"tenancy_id": string | null,"title": string,"unit_id": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actual_cost"?: number | null,"assigned_to"?: string | null,"completed_at"?: string | null,"created_at"?: string,"description"?: string | null,"estimated_cost"?: number | null,"id"?: string,"landlord_id": string,"notes"?: string | null,"priority"?: string,"reported_by"?: string | null,"status"?: string,"tenancy_id"?: string | null,"title": string,"unit_id"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "actual_cost"?: number | null,"assigned_to"?: string | null,"completed_at"?: string | null,"created_at"?: string,"description"?: string | null,"estimated_cost"?: number | null,"id"?: string,"landlord_id"?: string,"notes"?: string | null,"priority"?: string,"reported_by"?: string | null,"status"?: string,"tenancy_id"?: string | null,"title"?: string,"unit_id"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "maintenance_requests_landlord_id_fkey"
+      columns: ["landlord_id"]
+isOneToOne: false
+      referencedRelation: "landlords"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "maintenance_requests_tenancy_id_fkey"
+      columns: ["tenancy_id"]
+isOneToOne: false
+      referencedRelation: "tenancies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "maintenance_requests_tenancy_id_fkey"
+      columns: ["tenancy_id"]
+isOneToOne: false
+      referencedRelation: "tenancy_balances"
+      referencedColumns: ["tenancy_id"]
+    },{
+      foreignKeyName: "maintenance_requests_unit_id_fkey"
+      columns: ["unit_id"]
+isOneToOne: false
+      referencedRelation: "units"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"mfa_settings": {
                   Row: {
@@ -262,6 +358,38 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"rent_increases": {
+                  Row: {
+                    "created_at": string,"created_by": string,"effective_date": string,"id": string,"landlord_id": string,"new_amount": number,"notice_date": string,"old_amount": number,"reason": string | null,"tenancy_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by": string,"effective_date": string,"id"?: string,"landlord_id": string,"new_amount": number,"notice_date": string,"old_amount": number,"reason"?: string | null,"tenancy_id": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"effective_date"?: string,"id"?: string,"landlord_id"?: string,"new_amount"?: number,"notice_date"?: string,"old_amount"?: number,"reason"?: string | null,"tenancy_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "rent_increases_landlord_id_fkey"
+      columns: ["landlord_id"]
+isOneToOne: false
+      referencedRelation: "landlords"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "rent_increases_tenancy_id_fkey"
+      columns: ["tenancy_id"]
+isOneToOne: false
+      referencedRelation: "tenancies"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "rent_increases_tenancy_id_fkey"
+      columns: ["tenancy_id"]
+isOneToOne: false
+      referencedRelation: "tenancy_balances"
+      referencedColumns: ["tenancy_id"]
+    }
                   ]
                 },"sms_log": {
                   Row: {
