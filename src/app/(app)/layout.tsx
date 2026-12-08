@@ -1,11 +1,8 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import Link from "next/link";
-
 import { AppNav } from "@/components/app-nav";
-import { Button } from "@/components/ui/button";
-import { logout } from "@/features/auth/actions";
+import { Sidebar } from "@/components/sidebar";
 import { requireSessionUser } from "@/lib/auth";
 
 async function AppShell({ children }: { children: React.ReactNode }) {
@@ -15,22 +12,25 @@ async function AppShell({ children }: { children: React.ReactNode }) {
   const user = await requireSessionUser();
 
   return (
-    <div className="flex min-h-dvh flex-col bg-zinc-50">
-      <header className="flex items-center justify-between gap-3 border-b bg-white px-4 py-3">
-        <span className="font-semibold">RentLedger</span>
-        <div className="flex items-center gap-3">
-          <Link href="/settings/sms" className="text-xs underline">
-            SMS
-          </Link>
-          <span className="max-w-40 truncate text-xs text-zinc-600">{user.email}</span>
-          <form action={logout}>
-            <Button type="submit" variant="ghost" size="sm">
-              Sign out
-            </Button>
-          </form>
-        </div>
-      </header>
-      <main className="flex-1 px-4 py-6 pb-24">{children}</main>
+    <div className="flex min-h-dvh bg-background">
+      {/* Sidebar (desktop only) */}
+      <Sidebar role={user.role} email={user.email ?? ""} />
+
+      {/* Main content area */}
+      <div className="flex flex-1 flex-col lg:pl-64">
+        {/* Top header (mobile only) */}
+        <header className="flex items-center justify-between border-b bg-white px-4 py-3 lg:hidden">
+          <span className="font-semibold text-brand-primary">RentLedger</span>
+          <div className="flex items-center gap-3">
+            <span className="max-w-32 truncate text-xs text-muted-foreground">{user.email}</span>
+          </div>
+        </header>
+
+        {/* Page content */}
+        <main className="flex-1 px-4 py-6 pb-24 lg:pb-6">{children}</main>
+      </div>
+
+      {/* Bottom tabs (mobile only) */}
       <AppNav role={user.role} />
     </div>
   );
@@ -38,7 +38,7 @@ async function AppShell({ children }: { children: React.ReactNode }) {
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<div className="min-h-dvh bg-zinc-50" aria-label="Loading" />}>
+    <Suspense fallback={<div className="min-h-dvh bg-background" aria-label="Loading" />}>
       <AppShell>{children}</AppShell>
     </Suspense>
   );

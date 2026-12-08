@@ -1,4 +1,4 @@
-export type AppRole = "super_admin" | "landlord" | "caretaker";
+export type AppRole = "super_admin" | "landlord" | "caretaker" | "tenant";
 export function resolveRole(
   isSuperAdmin: boolean,
   memberships: ReadonlyArray<{ role: string }>,
@@ -6,6 +6,7 @@ export function resolveRole(
   if (isSuperAdmin) return "super_admin";
   if (memberships.some((membership) => membership.role === "landlord")) return "landlord";
   if (memberships.some((membership) => membership.role === "caretaker")) return "caretaker";
+  if (memberships.some((membership) => membership.role === "tenant")) return "tenant";
   return null;
 }
 
@@ -18,5 +19,13 @@ export function canManageTenantData(role: AppRole | null): boolean {
 }
 
 export function canRecordPayments(role: AppRole | null): boolean {
-  return role !== null;
+  return role === "super_admin" || role === "landlord" || role === "caretaker";
+}
+
+export function canViewOwnData(role: AppRole | null): boolean {
+  return role === "tenant";
+}
+
+export function canAccessAdmin(role: AppRole | null): boolean {
+  return role === "super_admin";
 }
