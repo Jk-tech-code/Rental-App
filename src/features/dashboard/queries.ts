@@ -16,7 +16,7 @@ export async function getDashboardSummary(period: string): Promise<DashboardSumm
 
   const supabase = await createClient();
   const { data, error } = await supabase
-    .from("building_month_summary")
+    .from("rent_month_summary")
     .select("expected, collected, arrears")
     .eq("landlord_id", user.landlordIds[0])
     .eq("period", period);

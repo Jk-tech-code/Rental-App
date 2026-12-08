@@ -3,6 +3,15 @@ export type ActionState = {
   fieldErrors?: Record<string, string[] | undefined>;
   success?: boolean;
   message?: string;
+  pdfs?: Array<{ buildingName: string; pdf: string }>;
+  mri?: {
+    grossRent: number;
+    taxAmount: number;
+    taxRate: number;
+    period: string;
+    filingDeadline: string;
+    disclaimer: string;
+  };
 };
 
 export const initialActionState: ActionState = {};

@@ -14,6 +14,15 @@ const rows: Record<string, Row[]> = {
       arrears: 35000,
     },
   ],
+  rent_month_summary: [
+    {
+      landlord_id: LANDLORD,
+      period: "2026-12-01",
+      expected: 100000,
+      collected: 65000,
+      arrears: 35000,
+    },
+  ],
   units: [
     { id: "1", label: "U1", status: "occupied", default_rent: 10000, landlord_id: LANDLORD },
     { id: "2", label: "U2", status: "occupied", default_rent: 10000, landlord_id: LANDLORD },

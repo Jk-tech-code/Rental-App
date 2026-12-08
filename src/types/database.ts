@@ -466,6 +466,14 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"rent_month_summary": {
+                  Row: {
+                    "arrears": number | null,"building_id": string | null,"collected": number | null,"expected": number | null,"landlord_id": string | null,"period": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
                 },"tenancy_balances": {
                   Row: {
                     "balance": number | null,"landlord_id": string,"tenancy_id": string,"total_charges": number | null,"total_paid": number | null
