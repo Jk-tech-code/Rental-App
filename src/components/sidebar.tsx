@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import {
+  BarChart3,
   Building2,
   CreditCard,
   FileText,
@@ -64,6 +65,12 @@ const NAV_ITEMS: NavItem[] = [
     label: "Reports",
     icon: FileText,
     roles: ["super_admin", "landlord", "caretaker"],
+  },
+  {
+    href: "/reports/yearly",
+    label: "Yearly Report",
+    icon: BarChart3,
+    roles: ["super_admin", "landlord"],
   },
   {
     href: "/expenses",
