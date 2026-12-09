@@ -15,6 +15,7 @@ export type ActionState = {
   secret?: string;
   backupCodes?: string[];
   stkRequestId?: string;
+  paymentUrl?: string;
 };
 
 export const initialActionState: ActionState = {};

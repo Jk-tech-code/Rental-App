@@ -501,6 +501,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"subscriptions": {
+                  Row: {
+                    "created_at": string,"current_period_end": string | null,"current_period_start": string | null,"id": string,"landlord_id": string,"paystack_reference": string | null,"plan_code": string,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"current_period_end"?: string | null,"current_period_start"?: string | null,"id"?: string,"landlord_id": string,"paystack_reference"?: string | null,"plan_code": string,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"current_period_end"?: string | null,"current_period_start"?: string | null,"id"?: string,"landlord_id"?: string,"paystack_reference"?: string | null,"plan_code"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "subscriptions_landlord_id_fkey"
+      columns: ["landlord_id"]
+isOneToOne: false
+      referencedRelation: "landlords"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"tenancies": {
                   Row: {
                     "created_at": string,"deposit_amount": number,"due_day": number,"end_date": string | null,"id": string,"landlord_id": string,"late_fee_rule": Json | null,"rent_amount": number,"start_date": string,"status": string,"tenant_id": string,"unit_id": string,"updated_at": string

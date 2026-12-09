@@ -103,6 +103,12 @@ const NAV_ITEMS: NavItem[] = [
     roles: ["super_admin"],
   },
   {
+    href: "/settings/billing",
+    label: "Billing",
+    icon: CreditCard,
+    roles: ["super_admin", "landlord"],
+  },
+  {
     href: "/settings/sms",
     label: "SMS Settings",
     icon: Settings,
