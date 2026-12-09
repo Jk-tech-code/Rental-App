@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { requireSessionUser } from "@/lib/auth";
 import { formatKES } from "@/lib/money";
 
+import { ExportButton } from "@/features/exports/components/export-button";
 import { VoidPaymentButton } from "@/features/payments/components/void-payment-button";
 import { getArrears, getRecentPayments } from "@/features/payments/queries";
 
@@ -23,12 +24,15 @@ async function PaymentsContent() {
     <main className="mx-auto max-w-2xl space-y-8">
       <header className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Payments</h1>
-        <Link
-          href="/payments/new"
-          className="min-h-11 rounded-md bg-zinc-900 px-4 py-2 text-sm text-white"
-        >
-          Record payment
-        </Link>
+        <div className="flex items-center gap-2">
+          <ExportButton type="payments" label="Export Excel" />
+          <Link
+            href="/payments/new"
+            className="min-h-11 rounded-md bg-zinc-900 px-4 py-2 text-sm text-white"
+          >
+            Record payment
+          </Link>
+        </div>
       </header>
 
       <section>

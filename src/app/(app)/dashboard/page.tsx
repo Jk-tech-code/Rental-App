@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 
 import { formatKES } from "@/lib/money";
+import { ExportButton } from "@/features/exports/components/export-button";
 import { getDashboardSummary, getOwingMost, getUnitsList } from "@/features/dashboard/queries";
 
 export const metadata: Metadata = { title: "Dashboard | RentLedger" };
@@ -26,7 +27,10 @@ async function DashboardContent() {
 
   return (
     <main className="mx-auto max-w-2xl space-y-6">
-      <h1 className="text-2xl font-semibold">Dashboard</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-semibold">Dashboard</h1>
+        <ExportButton type="balances" label="Export Balances" />
+      </div>
 
       <section className="rounded-xl border bg-white p-5" aria-label="Rent collected this month">
         <p className="text-sm text-zinc-600">Rent collected this month</p>
